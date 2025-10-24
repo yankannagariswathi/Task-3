@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI-Powered Virtual Interview Platform</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <h2>🎯 InterviewAI</h2>
+            </div>
+            <div class="nav-links">
+                <button class="btn btn--outline nav-btn" data-section="dashboard">Dashboard</button>
+                <button class="btn btn--outline nav-btn" data-section="upload">Upload Resume</button>
+                <button class="btn btn--outline nav-btn" data-section="progress">Progress</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Landing Page / Dashboard -->
+    <section id="dashboard" class="section active">
+        <div class="container">
+            <div class="hero-section">
+                <h1>AI-Powered Virtual Interview Platform</h1>
+                <p class="hero-subtitle">Experience personalized mock interviews with our human-like AI interviewer. Upload your resume and get tailored interview practice for your dream job.</p>
+                <div class="hero-stats">
+                    <div class="stat-card">
+                        <h3>10,000+</h3>
+                        <p>Successful Interviews</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>95%</h3>
+                        <p>Success Rate</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>50+</h3>
+                        <p>Company Types</p>
+                    </div>
+                </div>
+                <button class="btn btn--primary btn--lg" id="startJourney">Start Your Interview Journey</button>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">📄</div>
+                    <h3>Resume Analysis</h3>
+                    <p>AI extracts skills, projects, and experience from your resume for personalized interviews</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🤖</div>
+                    <h3>Virtual Interviewer</h3>
+                    <p>Human-like AI interviewer with realistic expressions and adaptive questioning</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>Detailed Analytics</h3>
+                    <p>Comprehensive performance reports with actionable improvement suggestions</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎯</div>
+                    <h3>Company-Specific Prep</h3>
+                    <p>Tailored interviews for Product-based, Service-based, and Startup companies</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Resume Upload & Analysis -->
+    <section id="upload" class="section">
+        <div class="container">
+            <div class="upload-header">
+                <h2>Upload Your Resume</h2>
+                <p>Let our AI analyze your skills and experience for personalized interview preparation</p>
+            </div>
+
+            <div class="upload-container">
+                <div class="upload-area" id="uploadArea">
+                    <div class="upload-icon">📄</div>
+                    <h3>Drag & Drop Your Resume</h3>
+                    <p>Supports PDF and DOCX files up to 5MB</p>
+                    <button class="btn btn--primary" id="fileSelectBtn">Choose File</button>
+                    <input type="file" id="fileInput" accept=".pdf,.docx" hidden>
+                </div>
+            </div>
+
+            <!-- Processing Animation -->
+            <div class="processing-section hidden" id="processingSection">
+                <div class="processing-animation">
+                    <div class="ai-brain">🧠</div>
+                    <h3>AI is analyzing your resume...</h3>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                    <p class="processing-text" id="processingText">Extracting skills and experience...</p>
+                </div>
+            </div>
+
+            <!-- Resume Analysis Results -->
+            <div class="analysis-results hidden" id="analysisResults">
+                <h3>Resume Analysis Complete</h3>
+                <div class="profile-summary">
+                    <div class="profile-header">
+                        <h4 id="candidateName">John Doe</h4>
+                        <p id="candidateExperience">2 years experience</p>
+                    </div>
+                </div>
+
+                <div class="analysis-grid">
+                    <div class="card">
+                        <div class="card__body">
+                            <h4>🛠️ Technical Skills</h4>
+                            <div class="skills-list" id="technicalSkills"></div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card__body">
+                            <h4>📚 Projects</h4>
+                            <div class="projects-list" id="projectsList"></div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card__body">
+                            <h4>🎓 Education</h4>
+                            <p id="educationInfo">B.Tech Computer Science</p>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn btn--primary btn--lg" id="proceedToSelection">Select Interview Type</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interview Type Selection -->
+    <section id="selection" class="section">
+        <div class="container">
+            <div class="selection-header">
+                <h2>Choose Your Interview Type</h2>
+                <p>Select the type of company you're preparing for</p>
+            </div>
+
+            <div class="company-types-grid">
+                <div class="company-card" data-type="product">
+                    <div class="company-header">
+                        <h3>🏢 Product-Based</h3>
+                        <p>FAANG & Tech Giants</p>
+                    </div>
+                    <div class="company-details">
+                        <div class="companies-list">
+                            <span>Google</span>
+                            <span>Microsoft</span>
+                            <span>Amazon</span>
+                            <span>Facebook</span>
+                        </div>
+                        <div class="rounds-list">
+                            <div class="round">📝 Online Coding Test</div>
+                            <div class="round">💻 Technical Interview</div>
+                            <div class="round">🏗️ System Design</div>
+                            <div class="round">👥 HR Round</div>
+                        </div>
+                        <div class="focus-areas">
+                            <strong>Focus:</strong> DSA, System Design, Problem Solving
+                        </div>
+                    </div>
+                    <button class="btn btn--primary btn--full-width select-company">Select</button>
+                </div>
+
+                <div class="company-card" data-type="service">
+                    <div class="company-header">
+                        <h3>🛠️ Service-Based</h3>
+                        <p>TCS, Infosys, Wipro</p>
+                    </div>
+                    <div class="company-details">
+                        <div class="companies-list">
+                            <span>TCS</span>
+                            <span>Infosys</span>
+                            <span>Wipro</span>
+                            <span>Cognizant</span>
+                        </div>
+                        <div class="rounds-list">
+                            <div class="round">🧮 Aptitude Test</div>
+                            <div class="round">💻 Programming Test</div>
+                            <div class="round">🔧 Technical Interview</div>
+                            <div class="round">👥 HR Round</div>
+                        </div>
+                        <div class="focus-areas">
+                            <strong>Focus:</strong> Aptitude, Basic Programming, Communication
+                        </div>
+                    </div>
+                    <button class="btn btn--primary btn--full-width select-company">Select</button>
+                </div>
+
+                <div class="company-card" data-type="startup">
+                    <div class="company-header">
+                        <h3>🚀 Startup</h3>
+                        <p>Dynamic & Fast-Growing</p>
+                    </div>
+                    <div class="company-details">
+                        <div class="companies-list">
+                            <span>Tech Startups</span>
+                            <span>Scale-ups</span>
+                            <span>Unicorns</span>
+                        </div>
+                        <div class="rounds-list">
+                            <div class="round">📋 Resume Discussion</div>
+                            <div class="round">🔧 Technical Assessment</div>
+                            <div class="round">🤝 Culture Fit</div>
+                            <div class="round">👨‍💼 Founder Round</div>
+                        </div>
+                        <div class="focus-areas">
+                            <strong>Focus:</strong> Adaptability, Innovation, Full-stack
+                        </div>
+                    </div>
+                    <button class="btn btn--primary btn--full-width select-company">Select</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Virtual Interview Interface -->
+    <section id="interview" class="section">
+        <div class="container">
+            <div class="interview-setup hidden" id="interviewSetup">
+                <h2>Interview Setup</h2>
+                <div class="setup-details">
+                    <h3 id="selectedCompanyType">Product-Based Interview</h3>
+                    <p id="setupDescription">You'll go through multiple rounds including coding, system design, and behavioral questions.</p>
+                    <div class="rounds-preview" id="roundsPreview"></div>
+                </div>
+                <button class="btn btn--primary btn--lg" id="startInterview">Start Interview</button>
+            </div>
+
+            <div class="interview-room hidden" id="interviewRoom">
+                <div class="interview-header">
+                    <div class="interview-info">
+                        <h3 class="company-type" id="interviewCompanyType">Product-Based Interview</h3>
+                        <div class="interview-progress">
+                            <span class="current-round" id="currentRound">Round 1/4</span>
+                            <div class="timer" id="timer">⏱️ 15:00</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="interview-content">
+                    <div class="interviewer-section">
+                        <div class="interviewer-avatar">
+                            <div class="avatar-container">
+                                <div class="avatar-head"></div>
+                                <div class="avatar-body"></div>
+                                <div class="avatar-expression" id="avatarExpression">😊</div>
+                            </div>
+                        </div>
+                        <div class="interviewer-dialogue">
+                            <div class="speech-bubble" id="speechBubble">
+                                <p id="interviewerMessage">Hello! I'm your AI interviewer today. Let's begin with your first question.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="candidate-response">
+                        <div class="response-area">
+                            <h4>Your Response:</h4>
+                            <textarea 
+                                id="responseInput" 
+                                placeholder="Type your answer here... Take your time to think through the problem."
+                                rows="6"
+                            ></textarea>
+                            <div class="response-actions">
+                                <button class="btn btn--secondary" id="skipQuestion">Skip Question</button>
+                                <button class="btn btn--primary" id="submitResponse">Submit Answer</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="question-info">
+                    <div class="question-type" id="questionType">Technical - Data Structures</div>
+                    <div class="difficulty" id="questionDifficulty">⭐⭐⭐ Medium</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Feedback & Analytics -->
+    <section id="feedback" class="section">
+        <div class="container">
+            <div class="feedback-header">
+                <h2>Interview Complete! 🎉</h2>
+                <p>Here's your detailed performance analysis</p>
+            </div>
+
+            <div class="overall-score">
+                <div class="score-display">
+                    <div class="score-circle">
+                        <span class="score-number" id="overallScore">85</span>
+                        <span class="score-label">Overall Score</span>
+                    </div>
+                    <div class="score-description">
+                        <h3 class="status status--success">Interview Ready!</h3>
+                        <p>You performed well across most areas. Focus on the improvement areas below.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="performance-breakdown">
+                <h3>Performance Breakdown</h3>
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <h4>Technical Skills</h4>
+                        <div class="metric-score">
+                            <span class="score" id="technicalScore">88</span>
+                            <div class="score-bar">
+                                <div class="score-fill" style="width: 88%"></div>
+                            </div>
+                        </div>
+                        <p class="metric-feedback">Strong technical foundation with good problem-solving skills.</p>
+                    </div>
+                    <div class="metric-card">
+                        <h4>Communication</h4>
+                        <div class="metric-score">
+                            <span class="score" id="communicationScore">82</span>
+                            <div class="score-bar">
+                                <div class="score-fill" style="width: 82%"></div>
+                            </div>
+                        </div>
+                        <p class="metric-feedback">Clear communication with room for more confidence.</p>
+                    </div>
+                    <div class="metric-card">
+                        <h4>Problem Solving</h4>
+                        <div class="metric-score">
+                            <span class="score" id="problemSolvingScore">90</span>
+                            <div class="score-bar">
+                                <div class="score-fill" style="width: 90%"></div>
+                            </div>
+                        </div>
+                        <p class="metric-feedback">Excellent analytical thinking and logical approach.</p>
+                    </div>
+                    <div class="metric-card">
+                        <h4>Confidence</h4>
+                        <div class="metric-score">
+                            <span class="score" id="confidenceScore">78</span>
+                            <div class="score-bar">
+                                <div class="score-fill" style="width: 78%"></div>
+                            </div>
+                        </div>
+                        <p class="metric-feedback">Good confidence level, practice will help build more assurance.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="detailed-feedback">
+                <div class="feedback-section">
+                    <h3>🎯 Strengths</h3>
+                    <ul id="strengthsList">
+                        <li>Strong understanding of data structures and algorithms</li>
+                        <li>Clear problem-solving methodology</li>
+                        <li>Good code structure and organization</li>
+                    </ul>
+                </div>
+                <div class="feedback-section">
+                    <h3>🔧 Areas for Improvement</h3>
+                    <ul id="improvementsList">
+                        <li>Work on explaining solutions more clearly</li>
+                        <li>Practice system design concepts</li>
+                        <li>Improve confidence in behavioral questions</li>
+                    </ul>
+                </div>
+                <div class="feedback-section">
+                    <h3>📚 Recommendations</h3>
+                    <ul id="recommendationsList">
+                        <li>Practice more LeetCode medium-level problems</li>
+                        <li>Study system design patterns</li>
+                        <li>Practice the STAR method for behavioral questions</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <button class="btn btn--secondary" id="retakeInterview">Retake Interview</button>
+                <button class="btn btn--primary" id="viewProgress">View Progress</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Progress Tracking -->
+    <section id="progress" class="section">
+        <div class="container">
+            <div class="progress-header">
+                <h2>Your Progress Journey</h2>
+                <p>Track your improvement over time</p>
+            </div>
+
+            <div class="progress-overview">
+                <div class="progress-stats">
+                    <div class="stat-card">
+                        <h3 id="totalInterviews">12</h3>
+                        <p>Total Interviews</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="averageScore">84</h3>
+                        <p>Average Score</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="improvement">+15%</h3>
+                        <p>Improvement</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="charts-section">
+                <div class="chart-container">
+                    <h3>Performance Trends</h3>
+                    <div style="position: relative; height: 300px;">
+                        <canvas id="performanceChart"></canvas>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <h3>Skills Radar</h3>
+                    <div style="position: relative; height: 300px;">
+                        <canvas id="skillsChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="interview-history">
+                <h3>Interview History</h3>
+                <div class="history-table">
+                    <div class="history-header">
+                        <span>Date</span>
+                        <span>Company Type</span>
+                        <span>Score</span>
+                        <span>Status</span>
+                    </div>
+                    <div class="history-items" id="historyItems">
+                        <!-- History items will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="achievements">
+                <h3>🏆 Achievements</h3>
+                <div class="badges-grid" id="badgesGrid">
+                    <!-- Achievement badges will be populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="app.js"></script>
+</body>
+</html>
